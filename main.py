@@ -35,6 +35,10 @@ def check(tip):
         problems.append("tip must be exactly one sentence ending in a period")
     if "\n" in tip:
         problems.append("tip must be a single line")
+    if "  " in tip:
+        problems.append("tip must not contain double spaces")
+    if not tip.startswith("Tip:"):
+        problems.append("a loading screen tip should open with 'Tip:'")
     return problems
 
 
